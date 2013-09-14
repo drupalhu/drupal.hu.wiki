@@ -2,7 +2,7 @@
 A Drupal alapkövetelményeinek leírása megtalálható a hivatalos [kézikönyvben](https://drupal.org/documentation/install)
 
 ## Forráskód beszerzése
-`git clone --branch redesign git@github.com:drupalhu/drupal.hu.git public_html`
+`git clone --branch redesign git@github.com:drupalhu/drupal.hu.git public_html`<br />
 Ezzel létrejön a `public_html` könyvtár, melyre a továbbiakban DOC_ROOT néven hivatkozunk.
 
 ## HTTP szerver
