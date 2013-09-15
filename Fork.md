@@ -1,0 +1,2 @@
+A kérdés az, hogy jó-e nekünk a [hivatalos leírás](https://help.github.com/articles/fork-a-repo).<br />
+Kicsit ütközik [Fejlesztő környezet kialakítása](/drupalhu/drupal.hu/wiki/Fejlesztő-környezet-kialakítása) oldalon leírtakkal.
