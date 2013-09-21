@@ -43,7 +43,7 @@ A fájlrendszer útvonalakra, domain nevekre és egyebekre az alábbi álnevekke
 A HTTP szerver konfigurációjában be kell állítani egy új virtualhost-ot, aminek *DocumentRoot*-ja az előbb kiklónozott kódbázisra mutat (DOC_ROOT). Elméletileg nem szükséges a virtualhost, de alkönyvtárban még senki nem próbálta, és könnyen lehet, hogy lesznek linkek amik nem működnek majd. Tehát javasol a virtualhost.
 
 ## Adatbázis mentés
-@todo Töltsd le az az adatbázist a (..) linkről.
+Töltsd le az adatbázist a http://drupal:bodza@dev.drupal.hu/files/db/db.sql.gz linkről és importáld. 
 
 1. MySQL terminál megnyitása<br />
    `mysql`
@@ -54,51 +54,13 @@ A HTTP szerver konfigurációjában be kell állítani egy új virtualhost-ot, a
    `mysql DB_NAME < path-to/dump.sql`
 
 ## Apache Solr szerver
-A keresési funkciók életre keltéséhez szükség van egy Apache Solr szerver telepítésére is.<br />
-A legfrissebb [letölthető](http://lucene.apache.org/solr/mirrors-solr-latest-redir.html?) az Apache Solr hivatalos oldaláról.
-
-1. A `solr-X.X.X.zip` kicsomagolása valahová.<br />
-   Az `X.X.X` a pontos verziószámot jelenti.<br />
-   Ilyenkor létre jön egy `solr-X.X.X` könyvtár, amire a továbbiakban SOLR_ROOT néven hivatkozunk.
-1. `cd SOLR_ROOT`
-1. `mkdir example/multicore/SOLR_CORE_INSTANCE_DIR`
-1. `cp contrib example/contrib`
-1. A Solr core konfigurációs fájlok másolása. **Az még kérdéses, hogy honnan**<br />
-   A verzió szám változhat. @todo
-   `cp DOC_ROOT/sites/all/modules/contrib/search_api_solr/solr-conf/4.x PATH_TO_SOLR/example/multicore/drupal.hu-redesign/conf`
-1. Kicsit igazítani kell az `example/multicore/solr.xml` fájl tartalmán.<br />
-   Megjegyzések nélkül így nézzen ki (ügyelve a változók behelyettesítésére):
-1. 
-```XML
-<?xml version="1.0" encoding="UTF-8" ?>
-<solr persistent="false">
-  <cores adminPath="/admin/cores" host="${host:}" hostPort="${jetty.port:8983}" hostContext="${hostContext:solr}">
-    <core name="SOLR_CORE_NAME" instanceDir="SOLR_CORE_INSTANCE_DIR" />
-  </cores>
-</solr>
-```
-1. Valahogy el kell indítani a Solr szervert.<br />
-   1. `cd ~/bin`
-   1. `touch apache-solr-4-start`
-   1. `chmod 0755 apache-solr-4-start`
-   1. `vim apache-solr-4-start`
-   1.
-```bash
-#!/bin/bash
-
-cd "PATH_TO_SOLR/example"
-# exec nohup java -Dsolr.solr.home=multicore -jar start.jar > /dev/null 2> /dev/null &
-exec java -Dsolr.solr.home=multicore -jar start.jar
-```
-1. `cd`
-1. `apache-solr-4-start`
-1. Akkor most nézzük meg hogy mit csináltunk<br />
-   [http://localhost:8983/solr](http://localhost:8983/solr)
+A keresési funkciók életre keltéséhez szükség van egy Apache Solr szerver telepítésére is.  
+Részletes leírást a Solr telepítéséről és beállításáról a search_api modul README.txt állományában találsz. (@todo: néhány linkkel azért segítsünk)
 
 ## A Drupal előkészítése
 1. `cd DOC_ROOT`
 1. Meg kell nézni, hogy a `files` és `files/private` könyvtárak léteznek-e, és hanem akkor létrehozni őket, és a HTTP szerver számára írási jogot adni.
-1. A `sites/default/settings.php` létrehozása.
+1. A `sites/default/settings.local.php` létrehozása.
 1. Az adatbázis kapcsolat beállítása.<br />
    Valami ehhez hasonló lesz.
 ```php
@@ -120,13 +82,13 @@ $databases = array(
 ```
 1. `cd DOC_ROOT/sites/default`
 1. `drush rr`<br />
-   Ha esetleg nem lenne telepítve [Registry Rebuild](https://drupal.org/project/registry_rebuild)
+   Ha esetleg nem lenne telepítve [Registry Rebuild,](https://drupal.org/project/registry_rebuild) itt a remek alkalom, hogy megtedd!
 1. `drush cc all`
 1. `drush user-password admin --password=1234`
 1. `drush updatedb`
 1. `drush pm-enable stage_file_proxy`
 
-## Fejlesztői beállítások a settings.php-ben
+## Fejlesztői beállítások a settings.local.php -ben
 
 ```php
 <?php
@@ -171,7 +133,7 @@ $conf['error_level'] = 2;
 ## Első bejelentkezés
 1. Bejelentkezés `http://HTTP_HOST/user`
 1. Rendszer ellenőrzés `http://HTTP_HOST/admin/reports/status`
-1. Search API 
+1. Search API - _csak akkor érdekes, ha a kereséssel kapcsolatos dolgokon dolgoznál_
    1. Beállítások `http://HTTP_HOST/admin/config/search/search_api/server/ujsolr/edit`
       1. **Solr path** = /solr/SOLR_CORE_NAME
       1. A **Basic HTTP authentication** fieldset-et ki kell nyitni és megnézni, hogy mi van benne, mert a böngésző hajlamos kitölteni, ami hibás működéshez vezethet.
