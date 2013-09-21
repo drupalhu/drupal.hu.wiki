@@ -1,15 +1,12 @@
-1. Ha bármilyen észrevételed van, akkor azt, egy issue-ban jelezd, hogy a többiekkel együtt megbeszélve a lehető legjobb megoldási terv szülessen.
+1. Ha bármilyen észrevételed van, akkor azt, [egy issue-ban jelezd,](https://github.com/drupalhu/drupal.hu/issues/new) hogy a többiekkel együtt megbeszélve a lehető legjobb megoldási terv szülessen. Mindenki [a saját forkjába dolgozik,](https://github.com/drupalhu/drupal.hu/wiki/Fork) oda push -ol aztán pull request -et kér. Figyelj arra, hogy a saját forkod minél inkább [szinkronban legyen az eredeti repoval.](https://help.github.com/articles/syncing-a-fork)  
 1. `cd DOC_ROOT`
 1. Az új fejlesztésnek kell egy új branch.
-   1. `git checkout redesign`
-   1. `git pull gh-drupalhu redesign:redesign`<br />
-      Az előbbi parancsban a *gh-drupalhu* annak a *remote*-nak a neve amelyik a `git@github.com:drupalhu/drupal.hu.git` repóra mutat.
    1. `git checkout -b drupal.hu-iNUMBER`<br />
       Az új branch neve bármi lehet, de érdemes olyat választani amiből látszik, hogy melyik feladathoz tartozik.<br />
-      Például: drupal.hu-i42
+      Például: drupal.hu-i42 - amiből látható, hogy adott brach a 42. számú issue megoldását célozza.
 1. Az előbb létrehozott branch-be gyűlhetnek a kommitok.<br />
    Ha még nem készültél el a feladattal, akkor is érdemes időnként fel push-olni a változtatásokat (lásd következő pont), hogy a többiek lássák éppen hol áll a folyamat, így könnyebben tudnak bekapcsolódni a munkába.
-1. `git push gh-GITHUB_USERNAME_LOWER drupal.hu-iNUMBER:drupal.hu-iNUMBER`<br />
+1. `git push origin drupal.hu-iNUMBER:drupal.hu-iNUMBER`<br />
    @todo --set-upstream
 1. A GitHub webes felületén *Pull request* küldése.<br />
    **Figyelni kell arra, hogy saját *branch*-edet melyik drupalhu/drupal.hu *branch*-el akarod összeolvasztani.**<br />
