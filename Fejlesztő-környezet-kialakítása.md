@@ -1,8 +1,10 @@
-Ennek a leírásnak a célja az, hogy mindenki megkapja a szükséges információt ahhoz, hogy a lehető legrövidebb idő alatt be tudjon kapcsolódni a Drupal.hu megújítási munkálataiba.
+**Ez a leírás egy wiki oldal. Aki hibát vagy hiányosságot talál és van szerkesztési joga, akkor csak bátran :-)**  
+[Akinek meg nincsen az küldjön be issue-t.](https://github.com/drupalhu/drupal.hu/issues/new)  
+A leírás célja, hogy mindenki megkapja a szükséges információt ahhoz, hogy a lehető legrövidebb idő alatt be tudjon kapcsolódni a Drupal.hu megújítási munkálataiba.
 
 
 ## Alapkövetelmények
-Az itt leírt lépések végrehajtásához szükséges egy GitHub regisztráció és a /drupalhu/drupal.hu repó fork-olása. 
+Az itt leírt lépések végrehajtásához szükséges egy GitHub regisztráció és a [/drupalhu/drupal.hu repó fork -olása](https://github.com/drupalhu/drupal.hu/wiki/Fork). 
 
 A Drupal alapkövetelményeinek leírása megtalálható a hivatalos [kézikönyvben](https://drupal.org/documentation/install)
 
@@ -10,10 +12,10 @@ Jelen dokumentum nem tér ki a fő komponensek telepítésére és beállítás�
 Viszont ad némi irány mutatást az *Apache Solr* telepítéséhez és konfigurációjához, lásd lejjebb.
 
 ## Környezet függő értékek
-Mindenkinek egyedi a saját, jól megszokott munka környezete. Éppen ezért elképzelhető, hogy az alábbi leírásban javasolt parancsok nem működnek mindenhol.
+Mindenkinek egyedi a saját, jól megszokott munkakörnyezete. Éppen ezért elképzelhető, hogy az alábbi leírásban javasolt parancsok nem mindenkinél működnek.
 
 Jelen dokumentum nem tér ki a különböző operációs rendszerek változataira (WinXp, Win7-8, OS X, *nix).
-A különbségeket mindenki kezelje le magának a saját környezetének megfelelően.
+A különbségeket mindenki kezelje a saját környezetének megfelelően.
 
 A fájlrendszer útvonalakra, domain nevekre és egyebekre az alábbi álnevekkel hivatkozunk a leírás további részében:
 <dl>
@@ -25,58 +27,23 @@ A fájlrendszer útvonalakra, domain nevekre és egyebekre az alábbi álnevekke
 
   <dt>DOC_ROOT</dt>
   <dd>Az a fájlrendszer útvonal, ami arra a könyvtárra mutat ami a <code>git clone ...</code> parancs futtatása után az <code>index.php</code>-t tartalmazza.<br />
-      Például: ~/public_html/vhost/drupalhu-redesign.localhost/docroot</dd>
+      Például: ~/public_html/vhost/drupalhu.localhost/docroot</dd>
   
   <dt>HTTP_HOST</dt>
   <dd>Böngészőben ezt az URL-t kell beírni a weboldal megtekintéséhez. "http://" nélkül!<br />
-      Például: drupalhu-redesign.localhost</dd>
+      Például: drupalhu.localhost</dd>
   
   <dt>DB_NAME</dt>
   <dd>A választott MySQL adatbázis neve.<br />
-      Például: drupalhu_redesign</dd>
-  
-  <dt>SOLR_ROOT</dt>
-  <dd>Az Apache Solr letöltése és kicsomagolása után létrejött könyvtár<br />
-      Az alábbi könyvtárak és fájlok találhatóak benne. 
-  </dd>
-  <ul>
-    <li>D contrib</li>
-    <li>D dist</li>
-    <li>D docs</li>
-    <li>D example</li>
-    <li>D licenses</li>
-    <li>F CHANGES.txt</li>
-    <li>F LICENSE.txt</li>
-    <li>F NOTICE.txt</li>
-    <li>F README.txt</li>
-    <li>F SYSTEM_REQUIREMENTS.txt</li>
-  </ul>
-  
-  <dt>SOLR_CORE_NAME</dt>
-  <dd>A multicore-hoz tartozó <code>solr.xml</code>-ben a <code>core[name]</code> attribútum értéke.<br />
-      Például: drupal.hu-redesign</dd>
+      Például: drupalhu</dd>
+</dl>
 
-  <dt>SOLR_CORE_INSTANCE_DIR</dt>
-  <dd>A multicore-hoz tartozó <code>solr.xml</code>-ben a <code>core[instanceDir]</code> attribútum értéke.<br />
-      Például: drupal.hu-redesign</dd>
-</dl> 
-
-## Forráskód beszerzése
-1. Jelen pillanatban a DOC_ROOT még nem létezik, ezért be kell lépni az eggyel feljebbi könyvtárba. A példa szerint ez a `~/public_html/vhost/drupalhu-redesign.localhost`<br />
-`cd ~/public_html/vhost/drupalhu-redesign.localhost`<br />
-1. `git clone --branch redesign git@github.com:drupalhu/drupal.hu.git docroot`<br />
-   Ezzel létrejön a `docroot` könyvtár, melyre a továbbiakban DOC_ROOT néven hivatkozunk.<br />
-   A távoli repó *origin* néven lett hozzá adva.<br />
-   Akár 3 különböző (github/drupalhu, github/saját-fork, acquia) távoli repó is használatban lehet, ezért nem biztos hogy egyértelmű, hogy az *origin* hová is mutat. Megfontolandó a `git clone` parancsban a `--origin gh-drupalhu` kapcsoló használata vagy utólag a `git remote rename origin gh-drupalhu`
-1. `cd DOC_ROOT`
-1. Adjuk hozzá távoli repóként a saját GitHub-os fork-unkat.<br /> 
-   `git remote add gh-GITHUB_USERNAME_LOWER git@github.com:GITHUB_USERNAME/drupal.hu.git`
 
 ## HTTP szerver
 A HTTP szerver konfigurációjában be kell állítani egy új virtualhost-ot, aminek *DocumentRoot*-ja az előbb kiklónozott kódbázisra mutat (DOC_ROOT). Elméletileg nem szükséges a virtualhost, de alkönyvtárban még senki nem próbálta, és könnyen lehet, hogy lesznek linkek amik nem működnek majd. Tehát javasol a virtualhost.
 
 ## Adatbázis mentés
-@todo Fogalmam sincs, hogy honnan lehet letölteni a dump-ot, de éppen ezért ide kéne vésni a linkjét.
+@todo Töltsd le az az adatbázist a (..) linkről.
 
 1. MySQL terminál megnyitása<br />
    `mysql`
@@ -212,6 +179,3 @@ $conf['error_level'] = 2;
    1. Újra indexelés.
       1. http://HTTP_HOST/admin/config/search/search_api/index/tartalom/status
       1. http://HTTP_HOST/admin/config/search/search_api/index/hozzaszolas/status
-
-Ez a leírás még nagyon nincsen kész. Aki hibát vagy hiányosságot talál és van szerkesztési joga, akkor csak bátran :-)
-Akinek meg nincsen az küldjön be issue-t.
