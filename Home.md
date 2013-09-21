@@ -1,4 +1,4 @@
-Welcome to the drupal.hu wiki!
+EZ itt a drupal.hu fejlesztői wiki!
 
 * Bekapcsolódás a munkába
   * [Fork](/drupalhu/drupal.hu/wiki/Fork)
