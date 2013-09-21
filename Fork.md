@@ -1,2 +1,1 @@
-A kérdés az, hogy jó-e nekünk a [hivatalos leírás](https://help.github.com/articles/fork-a-repo).<br />
-Kicsit ütközik [Fejlesztő környezet kialakítása](/drupalhu/drupal.hu/wiki/Fejlesztő-környezet-kialakítása) oldalon leírtakkal.
+A kódbázist egy [github repoban](https://github.com/drupalhu/drupal.hu/) tároljuk. Ha szeretnél bekapcsolódni a munkába, először forkoljad ezt a tárolót a saját github fiókodba. [Itt találsz segédletes a forkoláshoz.](https://help.github.com/articles/fork-a-repo). Ezután a saját forkodat klónozhatod a saját gépedre. Ebbe a repóba dolgozol és az elkészült változtatásokra kérsz majd pull request -et. 
