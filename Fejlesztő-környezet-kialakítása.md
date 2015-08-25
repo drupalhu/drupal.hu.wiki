@@ -43,7 +43,9 @@ A fájlrendszer útvonalakra, domain nevekre és egyebekre az alábbi álnevekke
 A HTTP szerver konfigurációjában be kell állítani egy új virtualhost-ot, aminek *DocumentRoot*-ja az előbb kiklónozott kódbázisra mutat (DOC_ROOT). Elméletileg nem szükséges a virtualhost, de alkönyvtárban még senki nem próbálta, és könnyen lehet, hogy lesznek linkek amik nem működnek majd. Tehát javasol a virtualhost.
 
 ## Adatbázis mentés
-Írj az admin@drupal.hu címre, és küldenek neked érzékeny adatoktól tisztított adatbázist. 
+
+Le tudsz tölteni egy [tisztított adatbázis dump](http://dev.drupal.hu/files/druphungary-dev.tar.gz)ot,
+ami nem tartalmaz érzékeny adatokat. (Ha találsz benne jelezd nekünk, hogy törölni tudjuk.)
 
 1. MySQL terminál megnyitása<br />
    `mysql`
